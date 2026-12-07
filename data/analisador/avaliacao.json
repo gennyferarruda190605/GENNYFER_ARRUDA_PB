@@ -1,0 +1,358 @@
+[
+  {
+    "modelo": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "tarefa": "zero-shot",
+    "dtype": "float32",
+    "arquitetura": "encoder",
+    "acertos": 21,
+    "total": 30,
+    "s_por_texto": 0.3,
+    "s_max": 0.34,
+    "s_carga": 8.5,
+    "pesos_mb": 1115,
+    "maquina": "Windows 11 · 24 núcleos lógicos · CPU",
+    "medido_em": "27/11/2026 17:05",
+    "erros": [
+      {
+        "id": 4,
+        "esperada": "violencia",
+        "sugerida": "assistencia_social",
+        "confianca": 0.287,
+        "texto": "Uma menina de 12 anos grávida do tio foi levada ao conselho tutelar pela vizinha."
+      },
+      {
+        "id": 6,
+        "esperada": "outro",
+        "sugerida": "politica_publica",
+        "confianca": 0.533,
+        "texto": "O ônibus da linha 40 está atrasando todos os dias e a população do bairro perde horas no ponto."
+      },
+      {
+        "id": 15,
+        "esperada": "assistencia_social",
+        "sugerida": "politica_publica",
+        "confianca": 0.836,
+        "texto": "Faltam grupos de apoio e acompanhamento psicológico para as mães muito jovens do nosso bairro."
+      },
+      {
+        "id": 16,
+        "esperada": "violencia",
+        "sugerida": "assistencia_social",
+        "confianca": 0.523,
+        "texto": "Homens mais velhos rondam a porta da escola oferecendo presentes e dinheiro para as meninas."
+      },
+      {
+        "id": 17,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.845,
+        "texto": "Precisamos de uma lei estadual que obrigue as escolas a oferecer educação sexual em todas as séries."
+      },
+      {
+        "id": 18,
+        "esperada": "outro",
+        "sugerida": "politica_publica",
+        "confianca": 0.592,
+        "texto": "O campeonato de futebol de várzea foi adiado por causa do campo alagado."
+      },
+      {
+        "id": 22,
+        "esperada": "violencia",
+        "sugerida": "saude",
+        "confianca": 0.246,
+        "texto": "Uma adolescente apanha do namorado todo fim de semana e ele a proíbe de usar qualquer método para não engravidar."
+      },
+      {
+        "id": 24,
+        "esperada": "outro",
+        "sugerida": "politica_publica",
+        "confianca": 0.951,
+        "texto": "A prefeitura precisa consertar os buracos da avenida principal antes da época das chuvas."
+      },
+      {
+        "id": 27,
+        "esperada": "assistencia_social",
+        "sugerida": "politica_publica",
+        "confianca": 0.823,
+        "texto": "O CRAS da região está sem assistente social e as famílias em situação de vulnerabilidade ficam sem atendimento."
+      }
+    ]
+  },
+  {
+    "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "tarefa": "pontuar",
+    "dtype": "float32",
+    "arquitetura": "decoder",
+    "acertos": 6,
+    "total": 30,
+    "s_por_texto": 0.64,
+    "s_max": 0.77,
+    "s_carga": 3.9,
+    "pesos_mb": 1976,
+    "maquina": "Windows 11 · 24 núcleos lógicos · CPU",
+    "medido_em": "27/11/2026 17:05",
+    "erros": [
+      {
+        "id": 2,
+        "esperada": "saude",
+        "sugerida": "educacao",
+        "confianca": 0.838,
+        "texto": "O posto de saúde do bairro está sem preservativos e sem anticoncepcional há mais de dois meses."
+      },
+      {
+        "id": 3,
+        "esperada": "assistencia_social",
+        "sugerida": "educacao",
+        "confianca": 0.966,
+        "texto": "Uma mãe de 16 anos vive com o bebê num cômodo emprestado, sem renda nenhuma e sem conseguir vaga em creche."
+      },
+      {
+        "id": 4,
+        "esperada": "violencia",
+        "sugerida": "educacao",
+        "confianca": 0.982,
+        "texto": "Uma menina de 12 anos grávida do tio foi levada ao conselho tutelar pela vizinha."
+      },
+      {
+        "id": 5,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.715,
+        "texto": "O município cortou o orçamento do programa de prevenção da gravidez na adolescência neste ano."
+      },
+      {
+        "id": 6,
+        "esperada": "outro",
+        "sugerida": "educacao",
+        "confianca": 0.708,
+        "texto": "O ônibus da linha 40 está atrasando todos os dias e a população do bairro perde horas no ponto."
+      },
+      {
+        "id": 8,
+        "esperada": "saude",
+        "sugerida": "educacao",
+        "confianca": 0.984,
+        "texto": "Uma adolescente de 15 anos demorou semanas para conseguir a primeira consulta de pré-natal na unidade básica."
+      },
+      {
+        "id": 9,
+        "esperada": "assistencia_social",
+        "sugerida": "educacao",
+        "confianca": 0.655,
+        "texto": "A família da adolescente perdeu o sustento e agora ela depende de cesta básica para alimentar a criança."
+      },
+      {
+        "id": 10,
+        "esperada": "violencia",
+        "sugerida": "educacao",
+        "confianca": 0.559,
+        "texto": "Há suspeita de abuso sexual dentro de casa: a menina de 13 anos engravidou e se recusa a dizer quem é o pai."
+      },
+      {
+        "id": 11,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.811,
+        "texto": "Faltam dados atualizados por bairro para que a prefeitura decida onde colocar as ações prioritárias."
+      },
+      {
+        "id": 12,
+        "esperada": "outro",
+        "sugerida": "educacao",
+        "confianca": 0.925,
+        "texto": "A rua da minha casa está há três semanas com os postes apagados e o mato cresceu na calçada."
+      },
+      {
+        "id": 14,
+        "esperada": "saude",
+        "sugerida": "educacao",
+        "confianca": 0.821,
+        "texto": "Faltam médicos e enfermeiras na unidade para orientar as meninas sobre planejamento familiar."
+      },
+      {
+        "id": 15,
+        "esperada": "assistencia_social",
+        "sugerida": "violencia",
+        "confianca": 0.455,
+        "texto": "Faltam grupos de apoio e acompanhamento psicológico para as mães muito jovens do nosso bairro."
+      },
+      {
+        "id": 16,
+        "esperada": "violencia",
+        "sugerida": "educacao",
+        "confianca": 0.924,
+        "texto": "Homens mais velhos rondam a porta da escola oferecendo presentes e dinheiro para as meninas."
+      },
+      {
+        "id": 17,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.982,
+        "texto": "Precisamos de uma lei estadual que obrigue as escolas a oferecer educação sexual em todas as séries."
+      },
+      {
+        "id": 18,
+        "esperada": "outro",
+        "sugerida": "educacao",
+        "confianca": 0.877,
+        "texto": "O campeonato de futebol de várzea foi adiado por causa do campo alagado."
+      },
+      {
+        "id": 20,
+        "esperada": "saude",
+        "sugerida": "educacao",
+        "confianca": 0.935,
+        "texto": "As meninas têm vergonha de procurar a unidade de saúde porque os atendentes fazem comentários e julgamentos."
+      },
+      {
+        "id": 21,
+        "esperada": "assistencia_social",
+        "sugerida": "educacao",
+        "confianca": 0.896,
+        "texto": "A jovem precisa trabalhar para sustentar o filho e não tem com quem deixá-lo durante o dia."
+      },
+      {
+        "id": 22,
+        "esperada": "violencia",
+        "sugerida": "educacao",
+        "confianca": 0.728,
+        "texto": "Uma adolescente apanha do namorado todo fim de semana e ele a proíbe de usar qualquer método para não engravidar."
+      },
+      {
+        "id": 23,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.535,
+        "texto": "O governo deveria investir mais nos estados do Norte e do Nordeste, onde os números de mães adolescentes são os mais altos."
+      },
+      {
+        "id": 24,
+        "esperada": "outro",
+        "sugerida": "educacao",
+        "confianca": 0.9,
+        "texto": "A prefeitura precisa consertar os buracos da avenida principal antes da época das chuvas."
+      },
+      {
+        "id": 26,
+        "esperada": "saude",
+        "sugerida": "educacao",
+        "confianca": 0.819,
+        "texto": "A maternidade da cidade não tem leito para parto de adolescente com risco, e elas são levadas para outro município."
+      },
+      {
+        "id": 27,
+        "esperada": "assistencia_social",
+        "sugerida": "educacao",
+        "confianca": 0.562,
+        "texto": "O CRAS da região está sem assistente social e as famílias em situação de vulnerabilidade ficam sem atendimento."
+      },
+      {
+        "id": 29,
+        "esperada": "politica_publica",
+        "sugerida": "violencia",
+        "confianca": 0.474,
+        "texto": "Os programas do governo não conversam entre si e cada secretaria faz uma campanha diferente, sem acompanhar os resultados."
+      },
+      {
+        "id": 30,
+        "esperada": "outro",
+        "sugerida": "educacao",
+        "confianca": 0.807,
+        "texto": "A feira de artesanato da praça será no próximo sábado, com música ao vivo e comidas típicas."
+      }
+    ]
+  },
+  {
+    "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tarefa": "pontuar",
+    "dtype": "float32",
+    "arquitetura": "decoder",
+    "acertos": 19,
+    "total": 30,
+    "s_por_texto": 1.15,
+    "s_max": 2.67,
+    "s_carga": 7.0,
+    "pesos_mb": 6175,
+    "maquina": "Windows 11 · 24 núcleos lógicos · CPU",
+    "medido_em": "27/11/2026 17:06",
+    "erros": [
+      {
+        "id": 4,
+        "esperada": "violencia",
+        "sugerida": "assistencia_social",
+        "confianca": 0.999,
+        "texto": "Uma menina de 12 anos grávida do tio foi levada ao conselho tutelar pela vizinha."
+      },
+      {
+        "id": 6,
+        "esperada": "outro",
+        "sugerida": "assistencia_social",
+        "confianca": 0.999,
+        "texto": "O ônibus da linha 40 está atrasando todos os dias e a população do bairro perde horas no ponto."
+      },
+      {
+        "id": 11,
+        "esperada": "politica_publica",
+        "sugerida": "assistencia_social",
+        "confianca": 0.985,
+        "texto": "Faltam dados atualizados por bairro para que a prefeitura decida onde colocar as ações prioritárias."
+      },
+      {
+        "id": 12,
+        "esperada": "outro",
+        "sugerida": "assistencia_social",
+        "confianca": 0.948,
+        "texto": "A rua da minha casa está há três semanas com os postes apagados e o mato cresceu na calçada."
+      },
+      {
+        "id": 14,
+        "esperada": "saude",
+        "sugerida": "assistencia_social",
+        "confianca": 0.989,
+        "texto": "Faltam médicos e enfermeiras na unidade para orientar as meninas sobre planejamento familiar."
+      },
+      {
+        "id": 17,
+        "esperada": "politica_publica",
+        "sugerida": "educacao",
+        "confianca": 0.999,
+        "texto": "Precisamos de uma lei estadual que obrigue as escolas a oferecer educação sexual em todas as séries."
+      },
+      {
+        "id": 20,
+        "esperada": "saude",
+        "sugerida": "assistencia_social",
+        "confianca": 0.972,
+        "texto": "As meninas têm vergonha de procurar a unidade de saúde porque os atendentes fazem comentários e julgamentos."
+      },
+      {
+        "id": 24,
+        "esperada": "outro",
+        "sugerida": "assistencia_social",
+        "confianca": 0.926,
+        "texto": "A prefeitura precisa consertar os buracos da avenida principal antes da época das chuvas."
+      },
+      {
+        "id": 26,
+        "esperada": "saude",
+        "sugerida": "assistencia_social",
+        "confianca": 0.997,
+        "texto": "A maternidade da cidade não tem leito para parto de adolescente com risco, e elas são levadas para outro município."
+      },
+      {
+        "id": 28,
+        "esperada": "violencia",
+        "sugerida": "assistencia_social",
+        "confianca": 0.692,
+        "texto": "Precisamos de um canal de denúncia seguro para as meninas que sofrem abuso e não conseguem pedir ajuda."
+      },
+      {
+        "id": 29,
+        "esperada": "politica_publica",
+        "sugerida": "assistencia_social",
+        "confianca": 0.675,
+        "texto": "Os programas do governo não conversam entre si e cada secretaria faz uma campanha diferente, sem acompanhar os resultados."
+      }
+    ]
+  }
+]

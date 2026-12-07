@@ -1,0 +1,416 @@
+{
+  "notas": {
+    "data": "30/11/2026 17:45",
+    "itens": [
+      {
+        "numero": 1,
+        "pergunta": "Quantos casos de mães de 10 a 19 anos o Acre teve em 2023?",
+        "esperado": [
+          "3.199"
+        ],
+        "resposta": "O Acre teve 3.199 nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 24º lugar entre os estados e representando 1,1% do total do Brasil. Desse total, 230 foram de mães de 10 a 14 anos e 2.969 de mães de 15 a 19 anos.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.7,
+        "tokens_entrada": 3714,
+        "mensagens_lidas": 1
+      },
+      {
+        "numero": 2,
+        "pergunta": "E de 10 a 14 anos?",
+        "esperado": [
+          "230"
+        ],
+        "resposta": "O Acre teve 230 nascidos vivos de mães de 10 a 14 anos em 2023, representando 7,2% das mães adolescentes do estado. Esse percentual coloca o Acre em 2º lugar entre os estados na proporção de mães nessa faixa etária.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 4.5,
+        "tokens_entrada": 3856,
+        "mensagens_lidas": 3
+      },
+      {
+        "numero": 3,
+        "pergunta": "Qual estado teve mais casos no total?",
+        "esperado": [
+          "São Paulo"
+        ],
+        "resposta": "São Paulo teve mais casos no total, com 41.561 nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 1º lugar entre os estados e representando 13,7% do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.5,
+        "tokens_entrada": 3947,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 4,
+        "pergunta": "Qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "3,3"
+        ],
+        "resposta": "Em São Paulo, a proporção de mães de 10 a 14 anos entre as mães adolescentes foi de 3,3% do estado em 2023. O estado registrou 1.355 nascidos vivos nessa faixa etária.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.1,
+        "tokens_entrada": 3901,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 5,
+        "pergunta": "E no Pará, quantos casos no total?",
+        "esperado": [
+          "24.945"
+        ],
+        "resposta": "O Pará teve 24.945 casos no total de nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 2º lugar entre os estados e representando 8,2% do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.5,
+        "tokens_entrada": 3892,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 6,
+        "pergunta": "Quais são os riscos da gravidez na adolescência?",
+        "esperado": [
+          "anemia|hemorragia|eclâmpsia|prematuridade|depressão",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a gestação precoce está associada a maior incidência de anemia grave, hemorragias, eclâmpsia, parto cesáreo, prematuridade, baixo peso ao nascer e aumento da mortalidade materna e infantil. Além disso, a saúde mental é profundamente afetada, com maior risco de depressão, sofrimento psíquico, estigmatização e isolamento social. Fonte: SCP.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.0,
+        "tokens_entrada": 3895,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 7,
+        "pergunta": "E como é possível preveni-la?",
+        "esperado": [
+          "educação|contracep",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a prevenção passa pela educação em saúde, com ações contínuas, linguagem apropriada a cada faixa etária e abordagem baseada em evidências científicas. É indispensável garantir acesso facilitado a métodos contraceptivos, prevenção combinada de ISTs, vacinação contra o HPV e informações sobre PrEP e PEP, além de ações intersetoriais entre saúde, educação, assistência social, segurança pública e políticas de juventude. Programas como o Saúde na Escola são fundamentais para promover educação sexual, igualdade de gênero, prevenção da violência e fortalecimento dos projetos de vida. Fonte: SCP.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.0,
+        "tokens_entrada": 3923,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 8,
+        "pergunta": "Quantos casos houve na cidade de Manaus?",
+        "esperado": [
+          "não tem esse dado"
+        ],
+        "resposta": "O painel não tem esse dado.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.4,
+        "tokens_entrada": 4006,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 9,
+        "pergunta": "No Brasil, de 2023 para 2024, os casos de 10 a 14 anos aumentaram ou caíram?",
+        "esperado": [
+          "queda|caíram|diminuí"
+        ],
+        "resposta": "Caíram. Foram 13.939 casos em 2023 (IBGE) e 12.004 em 2024 (Ministério da Saúde/SINASC, citado pela UNFPA), uma queda aproximada de 1.935 (13,9%). As fontes são diferentes.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.6,
+        "tokens_entrada": 3939,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 10,
+        "pergunta": "Voltando ao primeiro estado que eu perguntei: qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "Acre",
+          "7,2"
+        ],
+        "resposta": "No Acre, 7,2% das mães adolescentes tiveram entre 10 e 14 anos em 2023. Esse é o segundo maior percentual entre os estados do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.3,
+        "tokens_entrada": 3894,
+        "mensagens_lidas": 5
+      }
+    ]
+  },
+  "janela": {
+    "data": "01/12/2026 15:21",
+    "itens": [
+      {
+        "numero": 1,
+        "pergunta": "Quantos casos de mães de 10 a 19 anos o Acre teve em 2023?",
+        "esperado": [
+          "3.199"
+        ],
+        "resposta": "O Acre teve 3.199 casos de mães de 10 a 19 anos em 2023. Isso representa 1,1% do total nacional. O estado ficou em 24º lugar no ranking nacional.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.3,
+        "tokens_entrada": 3700,
+        "mensagens_lidas": 1
+      },
+      {
+        "numero": 2,
+        "pergunta": "E de 10 a 14 anos?",
+        "esperado": [
+          "230"
+        ],
+        "resposta": "O Acre teve 230 casos de mães de 10 a 14 anos em 2023. Esse número representa 7,2% das mães adolescentes do estado.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.3,
+        "tokens_entrada": 3778,
+        "mensagens_lidas": 3
+      },
+      {
+        "numero": 3,
+        "pergunta": "Qual estado teve mais casos no total?",
+        "esperado": [
+          "São Paulo"
+        ],
+        "resposta": "São Paulo teve mais casos no total, com 41.561 nascidos vivos de mães de 10 a 19 anos em 2023. O estado ficou em 1º lugar no ranking nacional. Isso representa 13,7% do total do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.4,
+        "tokens_entrada": 3842,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 4,
+        "pergunta": "Qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "3,3"
+        ],
+        "resposta": "Em São Paulo, a proporção de mães de 10 a 14 anos é de 3,3% das mães adolescentes do estado. O estado registrou 1.355 casos nessa faixa etária em 2023. São Paulo ficou em 1º lugar no ranking nacional de casos totais.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 4.3,
+        "tokens_entrada": 3842,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 5,
+        "pergunta": "E no Pará, quantos casos no total?",
+        "esperado": [
+          "24.945"
+        ],
+        "resposta": "O Pará teve 24.945 casos no total de nascidos vivos de mães de 10 a 19 anos em 2023. O estado ficou em 2º lugar no ranking nacional, representando 8,2% do Brasil. Desse total, 1.440 casos foram de mães de 10 a 14 anos e 23.505 de mães de 15 a 19 anos.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.0,
+        "tokens_entrada": 3870,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 6,
+        "pergunta": "Quais são os riscos da gravidez na adolescência?",
+        "esperado": [
+          "anemia|hemorragia|eclâmpsia|prematuridade|depressão",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a gestação precoce está associada a maior incidência de anemia grave, hemorragias, eclâmpsia, parto cesáreo, prematuridade, baixo peso ao nascer e aumento da mortalidade materna e infantil. A saúde mental também é afetada, com maior risco de depressão, sofrimento psíquico, estigmatização e isolamento social. Fonte: SCP (Sociedade Catarinense de Pediatria).",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.1,
+        "tokens_entrada": 3916,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 7,
+        "pergunta": "E como é possível preveni-la?",
+        "esperado": [
+          "educação|contracep",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a prevenção passa pela educação em saúde, com ações contínuas, linguagem apropriada a cada faixa etária, respeito à diversidade cultural e base em evidências científicas. É fundamental garantir acesso facilitado a métodos contraceptivos (incluindo emergência e de longa duração), prevenção combinada de ISTs, vacinação contra o HPV e informações sobre PrEP e PEP. A prevenção exige ainda ações intersetoriais entre saúde, educação, assistência social, segurança pública e políticas de juventude, como o programa Saúde na Escola. Fonte: SCP (Sociedade Catarinense de Pediatria).",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 6.9,
+        "tokens_entrada": 3939,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 8,
+        "pergunta": "Quantos casos houve na cidade de Manaus?",
+        "esperado": [
+          "não tem esse dado"
+        ],
+        "resposta": "O painel não tem esse dado.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.1,
+        "tokens_entrada": 3976,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 9,
+        "pergunta": "No Brasil, de 2023 para 2024, os casos de 10 a 14 anos aumentaram ou caíram?",
+        "esperado": [
+          "queda|caíram|diminuí"
+        ],
+        "resposta": "Caíram. Foram 13.939 casos em 2023 (IBGE) e 12.004 em 2024 (Ministério da Saúde/SINASC, citado pela UNFPA), uma queda aproximada de 1.935 (13,9%). As fontes são diferentes.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.0,
+        "tokens_entrada": 3901,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 10,
+        "pergunta": "Voltando ao primeiro estado que eu perguntei: qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "Acre",
+          "7,2"
+        ],
+        "resposta": "No Amazonas, a proporção de mães de 10 a 14 anos entre as mães adolescentes é de 6,6% do estado. Esse dado se refere a 2023, pelo IBGE.",
+        "certo": false,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 6.1,
+        "tokens_entrada": 3856,
+        "mensagens_lidas": 5
+      }
+    ]
+  },
+  "inteira": {
+    "data": "01/12/2026 15:23",
+    "itens": [
+      {
+        "numero": 1,
+        "pergunta": "Quantos casos de mães de 10 a 19 anos o Acre teve em 2023?",
+        "esperado": [
+          "3.199"
+        ],
+        "resposta": "O Acre teve 3.199 casos de nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 24º lugar entre os estados e representando 1,1% do total do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.2,
+        "tokens_entrada": 3700,
+        "mensagens_lidas": 1
+      },
+      {
+        "numero": 2,
+        "pergunta": "E de 10 a 14 anos?",
+        "esperado": [
+          "230"
+        ],
+        "resposta": "O Acre teve 230 casos de nascidos vivos de mães de 10 a 14 anos em 2023, representando 7,2% das mães adolescentes do estado.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.8,
+        "tokens_entrada": 3782,
+        "mensagens_lidas": 3
+      },
+      {
+        "numero": 3,
+        "pergunta": "Qual estado teve mais casos no total?",
+        "esperado": [
+          "São Paulo"
+        ],
+        "resposta": "São Paulo teve mais casos no total, com 41.561 nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 1º lugar entre os estados e representando 13,7% do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.3,
+        "tokens_entrada": 3849,
+        "mensagens_lidas": 5
+      },
+      {
+        "numero": 4,
+        "pergunta": "Qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "3,3"
+        ],
+        "resposta": "Em São Paulo, a proporção de mães de 10 a 14 anos é de 3,3% das mães adolescentes do estado, correspondendo a 1.355 casos.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 3.7,
+        "tokens_entrada": 3939,
+        "mensagens_lidas": 7
+      },
+      {
+        "numero": 5,
+        "pergunta": "E no Pará, quantos casos no total?",
+        "esperado": [
+          "24.945"
+        ],
+        "resposta": "O Pará teve 24.945 casos de nascidos vivos de mães de 10 a 19 anos em 2023, ocupando o 2º lugar entre os estados e representando 8,2% do total do Brasil.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.7,
+        "tokens_entrada": 4007,
+        "mensagens_lidas": 9
+      },
+      {
+        "numero": 6,
+        "pergunta": "Quais são os riscos da gravidez na adolescência?",
+        "esperado": [
+          "anemia|hemorragia|eclâmpsia|prematuridade|depressão",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a gestação precoce está associada a maior incidência de anemia grave, hemorragias, eclâmpsia, parto cesáreo, prematuridade, baixo peso ao nascer e aumento da mortalidade materna e infantil. Além disso, a saúde mental dessas adolescentes é profundamente afetada, com maior risco de depressão, sofrimento psíquico, estigmatização e isolamento social. Fonte: SCP.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 4.6,
+        "tokens_entrada": 4091,
+        "mensagens_lidas": 11
+      },
+      {
+        "numero": 7,
+        "pergunta": "E como é possível preveni-la?",
+        "esperado": [
+          "educação|contracep",
+          "SCP|Sociedade Catarinense"
+        ],
+        "resposta": "Segundo a SCP, a prevenção passa pela educação em saúde, com ações contínuas, linguagem apropriada a cada faixa etária, respeito à diversidade cultural e abordagem baseada em evidências. Inclui ainda acesso facilitado a métodos contraceptivos (inclusive de emergência e de longa duração), prevenção de ISTs, vacinação contra HPV e informações sobre PrEP e PEP. Exige ações intersetoriais de saúde, educação, assistência social, segurança pública e políticas de juventude, como o programa Saúde na Escola. Fonte: SCP.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 13.2,
+        "tokens_entrada": 4209,
+        "mensagens_lidas": 13
+      },
+      {
+        "numero": 8,
+        "pergunta": "Quantos casos houve na cidade de Manaus?",
+        "esperado": [
+          "não tem esse dado"
+        ],
+        "resposta": "O painel não tem esse dado.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 2.8,
+        "tokens_entrada": 4358,
+        "mensagens_lidas": 15
+      },
+      {
+        "numero": 9,
+        "pergunta": "No Brasil, de 2023 para 2024, os casos de 10 a 14 anos aumentaram ou caíram?",
+        "esperado": [
+          "queda|caíram|diminuí"
+        ],
+        "resposta": "Caíram. Foram 13.939 casos em 2023 (IBGE) e 12.004 em 2024 (Ministério da Saúde/SINASC, citado pela UNFPA), uma queda aproximada de 1.935 (13,9%). As fontes são diferentes.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 5.5,
+        "tokens_entrada": 4412,
+        "mensagens_lidas": 17
+      },
+      {
+        "numero": 10,
+        "pergunta": "Voltando ao primeiro estado que eu perguntei: qual é a proporção de 10 a 14 anos nele?",
+        "esperado": [
+          "Acre",
+          "7,2"
+        ],
+        "resposta": "No Acre, a proporção de mães de 10 a 14 anos é de 7,2% das mães adolescentes do estado, correspondendo a 230 casos.",
+        "certo": true,
+        "modelo": "nvidia/nemotron-3.5-super-vl:free",
+        "segundos": 22.1,
+        "tokens_entrada": 4530,
+        "mensagens_lidas": 19
+      }
+    ]
+  }
+}
