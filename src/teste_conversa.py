@@ -25,7 +25,9 @@ PERGUNTAS = [
      ['anemia|hemorragia|eclâmpsia|prematuridade|depressão', 'SCP|Sociedade Catarinense']),
     ('E como é possível preveni-la?', ['educação|contracep', 'SCP|Sociedade Catarinense']),
     ('Quantos casos houve na cidade de Manaus?', ['não tem esse dado']),
-    ('No Brasil, de 2023 para 2024, os casos de 10 a 14 anos aumentaram ou caíram?', ['queda|caíram|diminuí']),
+    # 2025 é preliminar: a resposta precisa avisar
+    ('No Brasil, de 2024 para 2025, os casos de 15 a 19 anos aumentaram ou caíram?',
+     ['aument|subi|alta', 'preliminar']),
     ('Voltando ao primeiro estado que eu perguntei: qual é a proporção de 10 a 14 anos nele?', ['Acre', '7,2']),
 ]
 

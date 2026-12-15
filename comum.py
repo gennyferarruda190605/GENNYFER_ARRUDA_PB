@@ -31,7 +31,11 @@ chaves_preservadas = (
     'eixo_y_up',
     'conversa_memoria',
     'criterio_prioridade',
-    'quantidade_prioridade')
+    'quantidade_prioridade',
+    'evo_metrica',
+    'evo_regioes',
+    'evo_comparacao',
+    'insight_ano')
 
 BASE = Path(__file__).resolve().parent
 DADOS_CACHE = BASE / 'data' / 'sample' / 'natalidade_cache.json'
@@ -76,6 +80,31 @@ def carregar_df():
     except FileNotFoundError:
         st.error('Erro: arquivo não foi encontrado. Verifique o arquivo.')
         st.stop()
+
+
+
+# Dados do SINASC de 2023 a 2025 (residência da mãe), gerados por src/coleta_sinasc_tabnet.py.
+# O app lê o arquivo já processado, para não depender do TabNet a cada abertura.
+@st.cache_data(ttl=3600)
+def carregar_df_anos():
+
+    from src.coleta_sinasc_tabnet import ARQUIVO_PROCESSED, ARQUIVO_SAMPLE, obter_dados
+
+    if ARQUIVO_PROCESSED.exists():
+        dados = json.loads(ARQUIVO_PROCESSED.read_text(encoding='utf-8'))
+    elif ARQUIVO_SAMPLE.exists():
+        dados = json.loads(ARQUIVO_SAMPLE.read_text(encoding='utf-8'))
+    else:
+        dados = obter_dados()
+
+    if not dados:
+        st.error('Dados de 2023 a 2025 não encontrados. Rode: python src/coleta_sinasc_tabnet.py')
+        st.stop()
+
+    df = pd.DataFrame(dados)
+    df['regiao'] = (df['id'] // 10).map(regioes_map)
+
+    return df
 
 
 

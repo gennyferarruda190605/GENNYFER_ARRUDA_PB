@@ -1,0 +1,731 @@
+[
+  {
+    "ano": 2023,
+    "id": 11,
+    "uf": "Rondônia",
+    "faixa_10_a_14": 151,
+    "faixa_15_a_19": 3136,
+    "total_nascidos": 23921,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 12,
+    "uf": "Acre",
+    "faixa_10_a_14": 230,
+    "faixa_15_a_19": 2969,
+    "total_nascidos": 14473,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 13,
+    "uf": "Amazonas",
+    "faixa_10_a_14": 999,
+    "faixa_15_a_19": 14179,
+    "total_nascidos": 70453,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 14,
+    "uf": "Roraima",
+    "faixa_10_a_14": 197,
+    "faixa_15_a_19": 2419,
+    "total_nascidos": 13105,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 15,
+    "uf": "Pará",
+    "faixa_10_a_14": 1440,
+    "faixa_15_a_19": 23505,
+    "total_nascidos": 126152,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 16,
+    "uf": "Amapá",
+    "faixa_10_a_14": 139,
+    "faixa_15_a_19": 2262,
+    "total_nascidos": 12948,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 17,
+    "uf": "Tocantins",
+    "faixa_10_a_14": 214,
+    "faixa_15_a_19": 3425,
+    "total_nascidos": 23145,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 21,
+    "uf": "Maranhão",
+    "faixa_10_a_14": 1050,
+    "faixa_15_a_19": 18086,
+    "total_nascidos": 97205,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 22,
+    "uf": "Piauí",
+    "faixa_10_a_14": 292,
+    "faixa_15_a_19": 5761,
+    "total_nascidos": 42144,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 23,
+    "uf": "Ceará",
+    "faixa_10_a_14": 679,
+    "faixa_15_a_19": 12705,
+    "total_nascidos": 111091,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 24,
+    "uf": "Rio Grande do Norte",
+    "faixa_10_a_14": 219,
+    "faixa_15_a_19": 4495,
+    "total_nascidos": 39440,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 25,
+    "uf": "Paraíba",
+    "faixa_10_a_14": 396,
+    "faixa_15_a_19": 6623,
+    "total_nascidos": 51531,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 26,
+    "uf": "Pernambuco",
+    "faixa_10_a_14": 793,
+    "faixa_15_a_19": 15542,
+    "total_nascidos": 116175,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 27,
+    "uf": "Alagoas",
+    "faixa_10_a_14": 431,
+    "faixa_15_a_19": 7258,
+    "total_nascidos": 46543,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 28,
+    "uf": "Sergipe",
+    "faixa_10_a_14": 194,
+    "faixa_15_a_19": 3865,
+    "total_nascidos": 29005,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 29,
+    "uf": "Bahia",
+    "faixa_10_a_14": 1210,
+    "faixa_15_a_19": 21518,
+    "total_nascidos": 170314,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 31,
+    "uf": "Minas Gerais",
+    "faixa_10_a_14": 814,
+    "faixa_15_a_19": 21640,
+    "total_nascidos": 233918,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 32,
+    "uf": "Espírito Santo",
+    "faixa_10_a_14": 186,
+    "faixa_15_a_19": 5363,
+    "total_nascidos": 52187,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 33,
+    "uf": "Rio de Janeiro",
+    "faixa_10_a_14": 788,
+    "faixa_15_a_19": 18405,
+    "total_nascidos": 176145,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 35,
+    "uf": "São Paulo",
+    "faixa_10_a_14": 1355,
+    "faixa_15_a_19": 40206,
+    "total_nascidos": 503910,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 41,
+    "uf": "Paraná",
+    "faixa_10_a_14": 477,
+    "faixa_15_a_19": 12786,
+    "total_nascidos": 139836,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 42,
+    "uf": "Santa Catarina",
+    "faixa_10_a_14": 224,
+    "faixa_15_a_19": 7664,
+    "total_nascidos": 96802,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 43,
+    "uf": "Rio Grande do Sul",
+    "faixa_10_a_14": 314,
+    "faixa_15_a_19": 9980,
+    "total_nascidos": 120974,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 50,
+    "uf": "Mato Grosso do Sul",
+    "faixa_10_a_14": 274,
+    "faixa_15_a_19": 5195,
+    "total_nascidos": 40233,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 51,
+    "uf": "Mato Grosso",
+    "faixa_10_a_14": 396,
+    "faixa_15_a_19": 7683,
+    "total_nascidos": 58553,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 52,
+    "uf": "Goiás",
+    "faixa_10_a_14": 378,
+    "faixa_15_a_19": 10164,
+    "total_nascidos": 91822,
+    "situacao": "final"
+  },
+  {
+    "ano": 2023,
+    "id": 53,
+    "uf": "Distrito Federal",
+    "faixa_10_a_14": 99,
+    "faixa_15_a_19": 2506,
+    "total_nascidos": 35551,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 11,
+    "uf": "Rondônia",
+    "faixa_10_a_14": 107,
+    "faixa_15_a_19": 2905,
+    "total_nascidos": 21716,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 12,
+    "uf": "Acre",
+    "faixa_10_a_14": 173,
+    "faixa_15_a_19": 2473,
+    "total_nascidos": 13101,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 13,
+    "uf": "Amazonas",
+    "faixa_10_a_14": 812,
+    "faixa_15_a_19": 12470,
+    "total_nascidos": 65950,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 14,
+    "uf": "Roraima",
+    "faixa_10_a_14": 144,
+    "faixa_15_a_19": 2144,
+    "total_nascidos": 12090,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 15,
+    "uf": "Pará",
+    "faixa_10_a_14": 1160,
+    "faixa_15_a_19": 21271,
+    "total_nascidos": 118566,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 16,
+    "uf": "Amapá",
+    "faixa_10_a_14": 143,
+    "faixa_15_a_19": 2017,
+    "total_nascidos": 12327,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 17,
+    "uf": "Tocantins",
+    "faixa_10_a_14": 172,
+    "faixa_15_a_19": 3201,
+    "total_nascidos": 21920,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 21,
+    "uf": "Maranhão",
+    "faixa_10_a_14": 941,
+    "faixa_15_a_19": 16582,
+    "total_nascidos": 92173,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 22,
+    "uf": "Piauí",
+    "faixa_10_a_14": 269,
+    "faixa_15_a_19": 5146,
+    "total_nascidos": 39697,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 23,
+    "uf": "Ceará",
+    "faixa_10_a_14": 663,
+    "faixa_15_a_19": 11572,
+    "total_nascidos": 105453,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 24,
+    "uf": "Rio Grande do Norte",
+    "faixa_10_a_14": 223,
+    "faixa_15_a_19": 3915,
+    "total_nascidos": 36612,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 25,
+    "uf": "Paraíba",
+    "faixa_10_a_14": 297,
+    "faixa_15_a_19": 5962,
+    "total_nascidos": 49376,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 26,
+    "uf": "Pernambuco",
+    "faixa_10_a_14": 665,
+    "faixa_15_a_19": 14128,
+    "total_nascidos": 110827,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 27,
+    "uf": "Alagoas",
+    "faixa_10_a_14": 366,
+    "faixa_15_a_19": 6692,
+    "total_nascidos": 45436,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 28,
+    "uf": "Sergipe",
+    "faixa_10_a_14": 188,
+    "faixa_15_a_19": 3595,
+    "total_nascidos": 27545,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 29,
+    "uf": "Bahia",
+    "faixa_10_a_14": 1023,
+    "faixa_15_a_19": 19401,
+    "total_nascidos": 160002,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 31,
+    "uf": "Minas Gerais",
+    "faixa_10_a_14": 667,
+    "faixa_15_a_19": 19496,
+    "total_nascidos": 219819,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 32,
+    "uf": "Espírito Santo",
+    "faixa_10_a_14": 188,
+    "faixa_15_a_19": 5003,
+    "total_nascidos": 49937,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 33,
+    "uf": "Rio de Janeiro",
+    "faixa_10_a_14": 692,
+    "faixa_15_a_19": 16380,
+    "total_nascidos": 163722,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 35,
+    "uf": "São Paulo",
+    "faixa_10_a_14": 1216,
+    "faixa_15_a_19": 36280,
+    "total_nascidos": 470887,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 41,
+    "uf": "Paraná",
+    "faixa_10_a_14": 389,
+    "faixa_15_a_19": 11449,
+    "total_nascidos": 131027,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 42,
+    "uf": "Santa Catarina",
+    "faixa_10_a_14": 197,
+    "faixa_15_a_19": 7031,
+    "total_nascidos": 93787,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 43,
+    "uf": "Rio Grande do Sul",
+    "faixa_10_a_14": 292,
+    "faixa_15_a_19": 8433,
+    "total_nascidos": 111988,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 50,
+    "uf": "Mato Grosso do Sul",
+    "faixa_10_a_14": 240,
+    "faixa_15_a_19": 4791,
+    "total_nascidos": 37908,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 51,
+    "uf": "Mato Grosso",
+    "faixa_10_a_14": 369,
+    "faixa_15_a_19": 7052,
+    "total_nascidos": 55310,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 52,
+    "uf": "Goiás",
+    "faixa_10_a_14": 320,
+    "faixa_15_a_19": 9458,
+    "total_nascidos": 88867,
+    "situacao": "final"
+  },
+  {
+    "ano": 2024,
+    "id": 53,
+    "uf": "Distrito Federal",
+    "faixa_10_a_14": 88,
+    "faixa_15_a_19": 2359,
+    "total_nascidos": 33282,
+    "situacao": "final"
+  },
+  {
+    "ano": 2025,
+    "id": 11,
+    "uf": "Rondônia",
+    "faixa_10_a_14": 122,
+    "faixa_15_a_19": 2801,
+    "total_nascidos": 23231,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 12,
+    "uf": "Acre",
+    "faixa_10_a_14": 185,
+    "faixa_15_a_19": 2703,
+    "total_nascidos": 14239,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 13,
+    "uf": "Amazonas",
+    "faixa_10_a_14": 934,
+    "faixa_15_a_19": 13433,
+    "total_nascidos": 69637,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 14,
+    "uf": "Roraima",
+    "faixa_10_a_14": 161,
+    "faixa_15_a_19": 2207,
+    "total_nascidos": 12559,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 15,
+    "uf": "Pará",
+    "faixa_10_a_14": 1147,
+    "faixa_15_a_19": 21416,
+    "total_nascidos": 120288,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 16,
+    "uf": "Amapá",
+    "faixa_10_a_14": 128,
+    "faixa_15_a_19": 2105,
+    "total_nascidos": 12612,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 17,
+    "uf": "Tocantins",
+    "faixa_10_a_14": 172,
+    "faixa_15_a_19": 3408,
+    "total_nascidos": 23200,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 21,
+    "uf": "Maranhão",
+    "faixa_10_a_14": 826,
+    "faixa_15_a_19": 16436,
+    "total_nascidos": 92115,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 22,
+    "uf": "Piauí",
+    "faixa_10_a_14": 242,
+    "faixa_15_a_19": 5312,
+    "total_nascidos": 40676,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 23,
+    "uf": "Ceará",
+    "faixa_10_a_14": 618,
+    "faixa_15_a_19": 11610,
+    "total_nascidos": 107390,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 24,
+    "uf": "Rio Grande do Norte",
+    "faixa_10_a_14": 229,
+    "faixa_15_a_19": 4029,
+    "total_nascidos": 38215,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 25,
+    "uf": "Paraíba",
+    "faixa_10_a_14": 286,
+    "faixa_15_a_19": 6237,
+    "total_nascidos": 51131,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 26,
+    "uf": "Pernambuco",
+    "faixa_10_a_14": 642,
+    "faixa_15_a_19": 13954,
+    "total_nascidos": 112937,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 27,
+    "uf": "Alagoas",
+    "faixa_10_a_14": 346,
+    "faixa_15_a_19": 6745,
+    "total_nascidos": 46398,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 28,
+    "uf": "Sergipe",
+    "faixa_10_a_14": 175,
+    "faixa_15_a_19": 3730,
+    "total_nascidos": 28925,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 29,
+    "uf": "Bahia",
+    "faixa_10_a_14": 997,
+    "faixa_15_a_19": 19396,
+    "total_nascidos": 163796,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 31,
+    "uf": "Minas Gerais",
+    "faixa_10_a_14": 686,
+    "faixa_15_a_19": 20113,
+    "total_nascidos": 228352,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 32,
+    "uf": "Espírito Santo",
+    "faixa_10_a_14": 177,
+    "faixa_15_a_19": 5135,
+    "total_nascidos": 51307,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 33,
+    "uf": "Rio de Janeiro",
+    "faixa_10_a_14": 668,
+    "faixa_15_a_19": 16851,
+    "total_nascidos": 166067,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 35,
+    "uf": "São Paulo",
+    "faixa_10_a_14": 1194,
+    "faixa_15_a_19": 35997,
+    "total_nascidos": 478216,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 41,
+    "uf": "Paraná",
+    "faixa_10_a_14": 380,
+    "faixa_15_a_19": 11867,
+    "total_nascidos": 138537,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 42,
+    "uf": "Santa Catarina",
+    "faixa_10_a_14": 194,
+    "faixa_15_a_19": 7254,
+    "total_nascidos": 97402,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 43,
+    "uf": "Rio Grande do Sul",
+    "faixa_10_a_14": 261,
+    "faixa_15_a_19": 8494,
+    "total_nascidos": 115742,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 50,
+    "uf": "Mato Grosso do Sul",
+    "faixa_10_a_14": 248,
+    "faixa_15_a_19": 4703,
+    "total_nascidos": 39409,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 51,
+    "uf": "Mato Grosso",
+    "faixa_10_a_14": 323,
+    "faixa_15_a_19": 7299,
+    "total_nascidos": 57705,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 52,
+    "uf": "Goiás",
+    "faixa_10_a_14": 330,
+    "faixa_15_a_19": 9498,
+    "total_nascidos": 91710,
+    "situacao": "preliminar"
+  },
+  {
+    "ano": 2025,
+    "id": 53,
+    "uf": "Distrito Federal",
+    "faixa_10_a_14": 65,
+    "faixa_15_a_19": 2474,
+    "total_nascidos": 34892,
+    "situacao": "preliminar"
+  }
+]

@@ -4,10 +4,10 @@ from collections import Counter
 import plotly.express as px
 import streamlit as st
 
-from comum import carregar_df
+from comum import carregar_df_anos
 from src.bancada import ESCOLHA, carregar_banco
 from src.cliente_api import FalhaDaAPI, abrir_conversa, apagar_conversa, api_no_ar, endereco_api, perguntar
-from src.natalidade import BASE, numero, por_regiao, porcento, proporcao_10_a_14, ranking, total, valores_2024
+from src.natalidade import BASE, numero, por_regiao, porcento, proporcao_10_a_14, ranking, somar_faixas, total
 from src.trechos_scp import trechos_scp
 
 PASTA = BASE / 'data' / 'analisador'
@@ -57,13 +57,33 @@ def barras(nomes: list[str], valores: list, textos: list[str], titulo: str):
 st.header('Do dado ao insight 🔄')
 st.caption('O ciclo do projeto, o que os dados mostram e como os modelos de IA se saíram.')
 
-dados = carregar_df()
+# Três anos do SINASC (residência da mãe): mesma fonte, então dá para comparar
+dados_anos = carregar_df_anos()
+ANOS = sorted(int(a) for a in dados_anos['ano'].unique())
+PRELIMINARES = {int(a) for a in dados_anos.loc[dados_anos['situacao'] == 'preliminar', 'ano'].unique()}
+ULTIMO_FINAL = max(a for a in ANOS if a not in PRELIMINARES)
+FAIXAS = {'faixa_10_a_14': '10 a 14 anos', 'faixa_15_a_19': '15 a 19 anos'}
 
-if len(dados) == 0:
-    st.error('Não há dados carregados.')
-    st.stop()
 
-linhas = dados.to_dict('records')
+def rotulo_ano(ano: int) -> str:
+    return f'{ano}*' if ano in PRELIMINARES else str(ano)
+
+
+def rotulo_md(ano: int) -> str:
+    '''Rótulo para textos em markdown: o * solto quebraria o negrito.'''
+    return rotulo_ano(ano).replace('*', '\\*')
+
+
+def linhas_do_ano(ano: int) -> list[dict]:
+    return dados_anos[dados_anos['ano'] == ano].to_dict('records')
+
+
+def variacao(antes: int, depois: int) -> str:
+    return f'{(depois / antes - 1) * 100:+.1f}%'.replace('.', ',') if antes else '—'
+
+
+por_ano = {ano: linhas_do_ano(ano) for ano in ANOS}
+brasil_por_ano = {ano: somar_faixas(linhas) for ano, linhas in por_ano.items()}
 
 aba_ciclo, aba_dados, aba_ia, aba_conclusao = st.tabs(
     ['1. Ciclo do projeto', '2. O que os dados mostram', '3. Resultados da IA', '4. Conclusão'])
@@ -72,10 +92,11 @@ aba_ciclo, aba_dados, aba_ia, aba_conclusao = st.tabs(
 # ---------------------------------------------------------------- 1. o ciclo
 with aba_ciclo:
     st.table([
-        {'Etapa': '1. Coleta', 'O que foi feito': 'API do IBGE, web scraping (SCP e UNFPA), CSV enviado e '
-         'observações recebidas pela API', 'Onde': 'src/ e api/'},
-        {'Etapa': '2. Processamento', 'O que foi feito': 'Números convertidos, região e total por estado, cópia '
-         'local para quando a fonte falha', 'Onde': 'src/coleta_api_ibge.py e comum.py'},
+        {'Etapa': '1. Coleta', 'O que foi feito': 'API do IBGE, TabNet do SINASC (2023 a 2025), web scraping '
+         '(SCP e UNFPA), CSV enviado e observações recebidas pela API', 'Onde': 'src/ e api/'},
+        {'Etapa': '2. Processamento', 'O que foi feito': 'Números convertidos, região e total por estado e ano, '
+         'cópia local para quando a fonte falha', 'Onde': 'src/coleta_api_ibge.py, src/coleta_sinasc_tabnet.py '
+         'e comum.py'},
         {'Etapa': '3. Análise', 'O que foi feito': 'Totais, rankings e proporções calculados em Python',
          'Onde': 'src/natalidade.py'},
         {'Etapa': '4. IA', 'O que foi feito': 'Classificação de textos (modelo local) e conversa com memória '
@@ -90,28 +111,37 @@ with aba_ciclo:
 
 # ---------------------------------------------------------------- 2. os dados
 with aba_dados:
-    menores = sum(l['faixa_10_a_14'] for l in linhas)
-    maiores = sum(l['faixa_15_a_19'] for l in linhas)
+    st.subheader('Mães adolescentes no Brasil, ano a ano')
 
-    coluna_total, coluna_menores, coluna_maiores = st.columns(3)
-    coluna_total.metric('Mães de 10 a 19 anos (2023)', numero(menores + maiores))
-    coluna_menores.metric('De 10 a 14 anos (2023)', numero(menores))
-    coluna_maiores.metric('De 15 a 19 anos (2023)', numero(maiores))
+    for chave, nome_faixa in FAIXAS.items():
+        st.markdown(f'**{nome_faixa}**')
+        colunas = st.columns(len(ANOS))
+        for i, ano in enumerate(ANOS):
+            atual = brasil_por_ano[ano][chave]
+            delta = None
+            if i > 0:
+                delta = f'{variacao(brasil_por_ano[ANOS[i - 1]][chave], atual)} vs {ANOS[i - 1]}'
+            # Queda é o resultado desejado, então aparece em verde (delta_color='inverse')
+            colunas[i].metric(rotulo_md(ano), numero(atual), delta=delta, delta_color='inverse')
 
-    ano_seguinte = valores_2024()
+    st.caption(f'Fonte: Ministério da Saúde (SINASC), por residência da mãe, a mesma nos três anos. '
+               f'* {", ".join(map(str, sorted(PRELIMINARES)))}: dados preliminares.')
 
-    if ano_seguinte:
-        _, coluna_menores, coluna_maiores = st.columns(3)
-        for coluna, chave, antes, rotulo in ((coluna_menores, 'faixa_10_a_14', menores, '10 a 14'),
-                                             (coluna_maiores, 'faixa_15_a_19', maiores, '15 a 19')):
-            agora = ano_seguinte[chave]
-            sinal = '-' if agora < antes else '+'
-            coluna.metric(f'De {rotulo} anos (2024)', numero(agora),
-                          delta=f'{sinal}{porcento(abs(agora - antes), antes)}', delta_color='inverse')
-        st.caption('2024: Ministério da Saúde (SINASC), citado pela UNFPA. 2023: IBGE. Como as fontes são '
-                   'diferentes, a variação é aproximada.')
+    st.divider()
 
-    st.subheader('Onde priorizar?')
+    # Ano usado nos rankings, na região e na conclusão. Padrão: o último ano com dados finais.
+    if st.session_state.get('insight_ano') not in ANOS:
+        st.session_state['insight_ano'] = ULTIMO_FINAL
+    ano = st.radio('Ano analisado nos rankings e na conclusão', ANOS, format_func=rotulo_md,
+                   horizontal=True, key='insight_ano')
+    if ano in PRELIMINARES:
+        st.warning(f'{ano} tem dados preliminares: os rankings ainda podem mudar.', icon='⚠️')
+
+    linhas = por_ano[ano]
+    menores = brasil_por_ano[ano]['faixa_10_a_14']
+    maiores = brasil_por_ano[ano]['faixa_15_a_19']
+
+    st.subheader(f'Onde priorizar? ({rotulo_md(ano)})')
     criterio = st.radio('Critério', list(CRITERIOS), horizontal=True, key='criterio_prioridade')
 
     st.session_state.setdefault('quantidade_prioridade', 10)
@@ -137,7 +167,7 @@ with aba_dados:
     )
     st.caption('Calculado pelo painel em Python, sem IA. A proporção não é uma taxa por habitante.')
 
-    st.subheader('E por região?')
+    st.subheader(f'E por região? ({rotulo_md(ano)})')
     regioes = por_regiao(linhas)
     maior_total = regioes[0]
     maior_proporcao = max(regioes, key=lambda regiao: proporcao_10_a_14(regiao[1]))
@@ -156,6 +186,69 @@ with aba_dados:
           '% de 10 a 14': round(proporcao_10_a_14(soma) * 100, 1)} for nome, soma in regioes],
         width='stretch', hide_index=True)
 
+    # ------------------------------------------------ evolução entre os anos
+    primeiro, ultimo = ANOS[0], ANOS[-1]
+    penultimo = ANOS[-2]
+    st.subheader(f'O que mudou de {primeiro} a {rotulo_md(ultimo)}?')
+
+    tendencias = {}
+    for chave, nome_faixa in FAIXAS.items():
+        valores = {l['uf']: {a: 0 for a in ANOS} for l in por_ano[primeiro]}
+        for a in ANOS:
+            for l in por_ano[a]:
+                valores[l['uf']][a] = l[chave]
+
+        caiu_sempre = sorted(uf for uf, v in valores.items()
+                             if all(v[ANOS[i]] < v[ANOS[i - 1]] for i in range(1, len(ANOS))))
+        # Da maior alta para a menor
+        subiu_no_fim = [(uf, variacao(v[penultimo], v[ultimo])) for uf, v in sorted(
+            valores.items(), key=lambda item: item[1][ultimo] / item[1][penultimo] if item[1][penultimo] else 0,
+            reverse=True) if v[ultimo] > v[penultimo]]
+        maior_queda = min(valores, key=lambda uf: valores[uf][ultimo] / valores[uf][primeiro]
+                          if valores[uf][primeiro] else 0)
+        tendencias[chave] = {'caiu_sempre': caiu_sempre, 'subiu_no_fim': subiu_no_fim,
+                             'maior_queda': (maior_queda, variacao(valores[maior_queda][primeiro],
+                                                                   valores[maior_queda][ultimo]))}
+
+    coluna_menores, coluna_maiores = st.columns(2)
+    for coluna, (chave, nome_faixa) in zip((coluna_menores, coluna_maiores), FAIXAS.items()):
+        t = tendencias[chave]
+        brasil_antes, brasil_meio, brasil_fim = (brasil_por_ano[a][chave] for a in (primeiro, penultimo, ultimo))
+        subiram = t['subiu_no_fim']
+        altas = ', '.join(f'{uf} ({v})' for uf, v in subiram[:5])
+        if not subiram:
+            texto_altas = 'nenhum estado'
+        elif len(subiram) <= 5:
+            texto_altas = f'{len(subiram)}: {altas}'
+        else:
+            texto_altas = f'{len(subiram)} de 27. As maiores altas: {altas}'
+        with coluna:
+            st.markdown(f'**{nome_faixa}**')
+            st.markdown(
+                f"- **Brasil:** {variacao(brasil_antes, brasil_fim)} de {primeiro} a {rotulo_md(ultimo)} "
+                f"({variacao(brasil_meio, brasil_fim)} só no último ano).\n"
+                f"- **Maior queda de {primeiro} a {rotulo_md(ultimo)}:** {t['maior_queda'][0]} ({t['maior_queda'][1]}).\n"
+                f"- **Caíram em todos os anos:** {len(t['caiu_sempre'])} de 27 estados.\n"
+                f"- **Subiram de {penultimo} para {rotulo_md(ultimo)}:** {texto_altas}.")
+
+    # Estados que aparecem entre os 5 primeiros de 10 a 14 anos em todos os anos: prioridade que não é pontual
+    def top5_todos_os_anos(criterio) -> list[str]:
+        conjuntos = [{l['uf'] for l in ranking(por_ano[a], criterio, 5)} for a in ANOS]
+        return sorted(set.intersection(*conjuntos))
+
+    sempre_quantidade = top5_todos_os_anos(lambda l: l['faixa_10_a_14'])
+    sempre_proporcao = top5_todos_os_anos(proporcao_10_a_14)
+
+    st.success(
+        f"Na faixa de **10 a 14 anos**, entre os cinco primeiros **em todos os anos**: "
+        f"**{', '.join(sempre_quantidade) or 'nenhum estado'}** em quantidade e "
+        f"**{', '.join(sempre_proporcao) or 'nenhum estado'}** em proporção. "
+        "São prioridades que se repetem, e não um pico de um ano só."
+    )
+    st.caption('Na faixa de 10 a 14 anos, estados pequenos têm poucos casos: poucas mudanças já geram '
+               'variações percentuais grandes.')
+    st.page_link('paginas/evolucao.py', label='Ver gráficos e o ranking completo da evolução', icon='📈')
+
     st.subheader('O que a notícia acrescenta aos números')
     trechos = trechos_scp()
 
@@ -170,6 +263,7 @@ with aba_dados:
         st.caption('Fonte: Sociedade Catarinense de Pediatria (SCP), coletada por web scraping.')
 
     st.subheader('Recomendação do assistente 🤖')
+    st.caption(f'O assistente usa os fatos de {ANOS[0]} a {rotulo_md(ANOS[-1])} e responde sobre o ano escolhido acima.')
     url = endereco_api()
 
     if not api_no_ar(url):
@@ -177,13 +271,16 @@ with aba_dados:
                 f'(endereço esperado: `{url}`).')
 
     elif st.button('Pedir recomendação ao modelo', type='primary', help='Gasta um pedido da API gratuita.'):
-        pergunta = (f'Pelo ranking do critério "{criterio}", quais estados priorizar em saúde reprodutiva e educação sexual, e por quê?')
+        # O ano vai escrito na pergunta, para o modelo usar o mesmo ranking que a página mostra
+        texto_ano = f'{ano} (dados preliminares)' if ano in PRELIMINARES else str(ano)
+        pergunta = (f'Pelo ranking do critério "{criterio}" em {texto_ano}, quais estados priorizar em saúde '
+                    f'reprodutiva e educação sexual, e por quê?')
         conversa = None
         try:
             conversa = abrir_conversa(url, 'janela')
             with st.spinner('O modelo está lendo os fatos...'):
                 resposta = perguntar(url, conversa['id'], pergunta)
-            st.session_state['recomendacao'] = {'criterio': criterio, **resposta}
+            st.session_state['recomendacao'] = {'criterio': criterio, 'ano': rotulo_md(ano), **resposta}
         except FalhaDaAPI as falha:
             st.session_state.pop('recomendacao', None)
             st.warning(' '.join(falha.mensagens))
@@ -199,7 +296,7 @@ with aba_dados:
 
     if recomendacao:
         st.markdown(recomendacao['resposta'])
-        st.caption(f"Critério: {recomendacao['criterio']} · {recomendacao['modelo']} · "
+        st.caption(f"Critério: {recomendacao['criterio']} · ano {recomendacao.get('ano', '?')} · {recomendacao['modelo']} · "
                    f"{recomendacao['segundos']:.1f} s")
         st.warning('Sugestão de um modelo de linguagem, a partir dos fatos do painel. Confira os números; '
                    'a decisão é de pessoas.')
@@ -302,26 +399,43 @@ with aba_conclusao:
     brasil = menores + maiores
     lider = ranking(linhas, total, 1)[0]
 
-    st.subheader('Resposta à pergunta do projeto')
+    st.subheader(f'Resposta à pergunta do projeto ({rotulo_md(ano)})')
+    st.caption('O ano é o escolhido na aba "2. O que os dados mostram".')
+    t_menores, t_maiores = tendencias['faixa_10_a_14'], tendencias['faixa_15_a_19']
     st.markdown(
         f"- **Maior número de casos (10 a 19 anos):** {lider['uf']}, com {numero(total(lider))} "
         f"({porcento(total(lider), brasil)} do Brasil).\n"
         f"- **Maior número de 10 a 14 anos:** {primeiro_q['uf']}, com {numero(primeiro_q['faixa_10_a_14'])} casos.\n"
         f"- **Maior proporção de 10 a 14 anos:** {primeiro_p['uf']}, com "
         f"{porcento(primeiro_p['faixa_10_a_14'], total(primeiro_p))} das mães adolescentes do estado.\n"
-        f"- **Por região:** {maior_total[0]} em número de casos e {maior_proporcao[0]} em proporção de 10 a 14 anos."
+        f"- **Por região:** {maior_total[0]} em número de casos e {maior_proporcao[0]} em proporção de 10 a 14 anos.\n"
+        f"- **Tendência de {primeiro} a {rotulo_md(ultimo)}:** queda nas duas faixas no Brasil "
+        f"({variacao(brasil_por_ano[primeiro]['faixa_10_a_14'], brasil_por_ano[ultimo]['faixa_10_a_14'])} "
+        f"de 10 a 14 anos e "
+        f"{variacao(brasil_por_ano[primeiro]['faixa_15_a_19'], brasil_por_ano[ultimo]['faixa_15_a_19'])} "
+        f"de 15 a 19 anos), mas a faixa de 15 a 19 anos "
+        f"{'voltou a subir' if brasil_por_ano[ultimo]['faixa_15_a_19'] > brasil_por_ano[penultimo]['faixa_15_a_19'] else 'seguiu em queda'} "
+        f"em {rotulo_md(ultimo)}."
     )
 
     st.subheader('Recomendação')
-    destaque = (f"**{', '.join(nos_dois)}**, entre os cinco primeiros em quantidade e em proporção"
+    destaque = (f"**{', '.join(nos_dois)}**, entre os cinco primeiros em quantidade e em proporção em {rotulo_md(ano)}"
                 if nos_dois else f"**{primeiro_q['uf']}** e **{primeiro_p['uf']}**")
+    # Só os que ainda não foram citados na frase, para não repetir estados
+    ja_citados = set(nos_dois) | {primeiro_q['uf'], primeiro_p['uf']}
+    constantes = sorted((set(sempre_quantidade) | set(sempre_proporcao)) - ja_citados)
+    altas_maiores = [uf for uf, _ in t_maiores['subiu_no_fim']]
     st.info(
         f"Para a faixa de 10 a 14 anos, dar atenção prioritária a {destaque}. "
-        f"Considerar também **{primeiro_q['uf']}** pela quantidade e **{primeiro_p['uf']}** pela proporção. "
-        "Como ações, a notícia da SCP aponta educação em saúde, acesso a métodos contraceptivos e trabalho "
+        f"Considerar também **{primeiro_q['uf']}** pela quantidade e **{primeiro_p['uf']}** pela proporção"
+        + (f", além de **{', '.join(constantes)}**, que aparecem entre os cinco primeiros em todos os anos. "
+           if constantes else '. ')
+        + (f"Na faixa de 15 a 19 anos, acompanhar os {len(altas_maiores)} estados que voltaram a subir em "
+           f"{rotulo_md(ultimo)}, quando os dados finais saírem. " if altas_maiores else '')
+        + "Como ações, a notícia da SCP aponta educação em saúde, acesso a métodos contraceptivos e trabalho "
         "conjunto entre saúde, educação e assistência social."
     )
-    st.caption('Recomendação montada pelo painel a partir dos rankings. Serve de apoio: a decisão é de pessoas.')
+    st.caption('Recomendação montada pelo painel a partir dos rankings e da evolução. Serve de apoio: a decisão é de pessoas.')
 
     st.subheader('Como a IA contribui')
     notas = ler_json('avaliacao_conversa.json', {}).get('notas')
@@ -345,7 +459,8 @@ with aba_conclusao:
     st.subheader('Limites')
     st.warning(
         '- Os números são contagens e proporções, não taxas por habitante.\n'
-        '- Os dados por estado são de 2023; a comparação com 2024 usa outra fonte.\n'
+        f'- {", ".join(map(str, sorted(PRELIMINARES)))} tem dados preliminares, que ainda podem mudar.\n'
+        '- Na faixa de 10 a 14 anos, estados pequenos têm poucos casos, e as variações percentuais oscilam muito.\n'
         '- Os modelos podem errar, e os testes são pequenos.\n'
         '- A conversa depende de internet, de um serviço externo e de um limite diário de pedidos.'
     )

@@ -21,6 +21,7 @@ pagina = st.navigation(
             st.Page('paginas/inicio.py', title='Início', icon='🏠', default=True),
             st.Page('paginas/analise_ufs.py', title='Análise por UFs', icon='🗺️'),
             st.Page('paginas/analise_regioes.py', title='Análise por Regiões', icon='📊'),
+            st.Page('paginas/evolucao.py', title='Evolução 2023–2025', icon='📈'),
             st.Page('paginas/insights.py', title='Do dado ao insight', icon='🔄')
         ],
         'Notícias': [

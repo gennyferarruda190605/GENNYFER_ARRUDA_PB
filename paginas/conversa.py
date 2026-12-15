@@ -87,7 +87,7 @@ for posicao, fala in enumerate(mensagens):
                        f"{fala['mensagens_lidas']} de {posicao} mensagens · "
                        f"{fala['tokens_entrada']} tokens de entrada")
 
-pergunta = st.chat_input('Ex.: Qual estado teve mais casos em 2023?', max_chars=1000)
+pergunta = st.chat_input('Ex.: Qual estado teve mais casos em 2024?', max_chars=1000)
 
 if pergunta:
     with st.chat_message('user'):

@@ -2,7 +2,7 @@
 A memória da conversa: onde ela é guardada e o que o modelo lê dela.
 
 A pessoa vê a conversa toda. O modelo lê o que a memória escolhida mandar:
-  notas    as 4 últimas mensagens e o que o painel anotou: estados, regiões e faixas já perguntados
+  notas    as 4 últimas mensagens e o que o painel anotou: estados, regiões, faixas e anos já perguntados
   janela   só as 4 últimas mensagens
   inteira  tudo, até 20 mensagens
 
@@ -29,6 +29,7 @@ MEMORIAS = ('notas', 'janela', 'inteira')
 LIMITE_INTEIRA = 20     
 JANELA = 4              
 FAIXAS = ('10 a 14', '15 a 19')
+ANOS = ('2023', '2024', '2025')
 
 ID_VALIDO = re.compile(r'[0-9a-f]{32}')
 TRAVAS: dict = {}
@@ -113,8 +114,8 @@ def notas(mensagens: list[dict], estados: list[str]) -> list[str]:
     '''O que o painel anota para o modelo, sem chamar modelo nenhum.'''
 
     regioes = list(REGIOES.values())
-    vistos = citados(mensagens, [*estados, *regioes, *FAIXAS])
-    grupos = (('Estados', estados), ('Regiões', regioes), ('Faixas etárias', FAIXAS))
+    vistos = citados(mensagens, [*estados, *regioes, *FAIXAS, *ANOS])
+    grupos = (('Estados', estados), ('Regiões', regioes), ('Faixas etárias', FAIXAS), ('Anos', ANOS))
     linhas = []
 
     for titulo, grupo in grupos:
